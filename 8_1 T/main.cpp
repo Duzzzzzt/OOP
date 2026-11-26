@@ -21,6 +21,11 @@ int main() {
     }
     TempTracker e;                                         // default constructor
     e = b;                                                 // assignment operator
+    std::cout << "move operator " << std::endl;
+    TempTracker moving = std::move(b);
+    moving.print_tracker();
+
+
     std::cout << b;
     std::cout << "Name of the class: " << a.class_name << std::endl;
     std::cout << "===================================" << std::endl;

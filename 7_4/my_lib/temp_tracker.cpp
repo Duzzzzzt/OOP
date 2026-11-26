@@ -121,7 +121,7 @@ void TempTracker::print_tracker() {
 	for (int i = 0; i < 10; i++) {
 		std::cout << last_10_vals[i] << " ";
 	}
-	std::cout << std::endl;
+	std::cout << std::endl << std::endl;
 
 }
 

@@ -73,24 +73,44 @@ TempTracker::TempTracker(const TempTracker& T) {
 	normalize();
 }
 
-TempTracker::TempTracker(const TempTracker&& T) {
-	this->factoryId = T.factoryId;
-	this->temp = T.temp;
-	this->last_10_vals = new double[10]();
-	for (std::size_t i = 0; i < 10; i++) {
-		this->last_10_vals[i] = T.last_10_vals[i];
-	}
+TempTracker::TempTracker(TempTracker&& T) {
+	*this = T
 	this->id = ++count;
 	std::cout << "move from id: " << T.id << " to id: " << this->id << std::endl;
+	T.temp = 0.0;
+	T.factoryId = 0;
+	T.id = 0;
+	delete[] T.last_10_vals;
 
 }
+
+
 
 TempTracker& TempTracker::operator= (const TempTracker& T) {
 	if (this == &T) {
 		return *this;
 	}
 
-	this->id = T.id;
+
+	this->factoryId = T.factoryId;
+	this->temp = T.temp;
+	delete[] last_10_vals;
+	last_10_vals = new double[10]();
+	for (std::size_t i = 0; i < 10; i++) {
+		last_10_vals[i] = T.last_10_vals[i];
+	}
+	std::cout << "assignment operator, count = " << count << std::endl;
+	normalize();
+	return *this;
+}
+
+
+TempTracker& TempTracker::operator= (TempTracker&& T) {
+	if (this == &T) {
+		return *this;
+	}
+
+
 	this->factoryId = T.factoryId;
 	this->temp = T.temp;
 	delete[] last_10_vals;
@@ -127,7 +147,7 @@ std::vector<double> TempTracker::getLast10Vals() const {
 unsigned TempTracker::getCount() { return TempTracker::count; }
 
 void TempTracker::print_tracker() {
-	std::cout << "Factry id: " << factoryId << std::endl;
+	std::cout << "Factory id: " << factoryId << std::endl;
 	std::cout << "Current temperature: " << temp << std::endl;
 	std::cout << "Last 10 values: ";
 	for (int i = 0; i < 10; i++) {

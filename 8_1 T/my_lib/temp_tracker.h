@@ -21,7 +21,8 @@ public:
 	TempTracker(int, double, std::vector<double>);
 
 	TempTracker(const TempTracker&);
-	TempTracker(const Temptracker&&);
+	TempTracker(const Temptracker&&);	
+	TempTracker& operator= (TempTracker&&);
 
 	TempTracker& operator= (const TempTracker&);
 
