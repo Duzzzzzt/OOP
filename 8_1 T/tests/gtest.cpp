@@ -1,15 +1,33 @@
 #include <gtest/gtest.h>
 #include "temp_tracker.h"
 
-TEST(TempTrackerDefaultConstructor, TestDefaults) {
-    TempTracker a;
+class TempTrackerDefaultConstructor : public testing::Test {
+    protected:
+        TempTracker a;
+};
+
+class TempTrackerInitConstructor : public testing::Test {
+    protected:
+        TempTracker b(42, 25.5, { 1, 2, 3 });
+};
+
+class TempTrackerAssignment : public testing::Test {
+    protected:
+        TempTracker b(42, 25.5, { 1, 2, 3 });
+        TempTracker e;
+    TempTrackerAssignment() {
+        e = b;
+    }
+};
+
+TEST_F(TempTrackerDefaultConstructor, TestDefaults) {
     EXPECT_EQ(a.getId(), 0);
     EXPECT_EQ(a.getFactoryId(), 1);
     EXPECT_DOUBLE_EQ(a.getTemp(), 0.0);
     EXPECT_EQ(a.getLast10Vals().size(), 10u);
 }
 
-TEST(TempTrackerInitConstructor, TestFields) {
+TEST_F(TempTrackerInitConstructor, TestFields) {
     TempTracker b(42, 25.5, {1, 2, 3});
     EXPECT_EQ(b.getId(), 0);
     EXPECT_EQ(b.getFactoryId(), 42);
@@ -27,10 +45,7 @@ TEST(TempTrackerCopyConstructor, TestCopyEqualsOriginal) {
     EXPECT_EQ(d.getLast10Vals(), b.getLast10Vals());
 }
 
-TEST(TempTrackerAssignment, TestAssignCopiesAllFields) {
-    TempTracker b(42, 25.5, {1, 2, 3});
-    TempTracker e;
-    e = b;
+TEST_F(TempTrackerAssignment, TestAssignCopiesAllFields) {
     EXPECT_EQ(e.getId(), b.getId());
     EXPECT_EQ(e.getFactoryId(), 42);
     EXPECT_DOUBLE_EQ(e.getTemp(), 25.5);

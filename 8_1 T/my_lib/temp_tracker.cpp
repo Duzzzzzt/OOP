@@ -91,7 +91,6 @@ TempTracker& TempTracker::operator= (const TempTracker& T) {
 		return *this;
 	}
 
-
 	this->factoryId = T.factoryId;
 	this->temp = T.temp;
 	delete[] last_10_vals;
@@ -106,21 +105,14 @@ TempTracker& TempTracker::operator= (const TempTracker& T) {
 
 
 TempTracker& TempTracker::operator= (TempTracker&& T) {
-	if (this == &T) {
-		return *this;
-	}
-
-
-	this->factoryId = T.factoryId;
-	this->temp = T.temp;
-	delete[] last_10_vals;
-	last_10_vals = new double[10]();
-	for (std::size_t i = 0; i < 10; i++) {
-		last_10_vals[i] = T.last_10_vals[i];
-	}
-	std::cout << "assignment operator, count = " << count << std::endl;
-	normalize();
+	*this = T
+	std::cout << "operator= tricky move from id: " << a.personal_id << " to id: " << this->personal_id << std::endl;
+	T.temp = 0.0;
+	T.factoryId = 0;
+	T.id = 0;
+	delete[] T.last_10_vals;
 	return *this;
+
 }
 
 
